@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#110023">
+    <title>SHAIDS | Faculty & Mentors</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&family=Courier+Prime&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <a href="javascript:history.back()" class="back-btn">
+            ← Back
+        </a>
+
+        <div class="brand">
+            <span class="brand-logo">S</span>
+            <div>
+                <h3>SHAIDS</h3>
+                <small>AI & DS DEPARTMENT</small>
+            </div>
+        </div>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav class="navigation" id="navigation">
+            <a href="#home">Home</a>
+            <a href="#faculty">Faculty</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <main id="home">
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <p class="eyebrow">
+                SHAIDS | AI & DS DEPARTMENT
+            </p>
+
+            <h1>
+                FACULTY <span>&</span> MENTORS
+            </h1>
+
+            <p class="hero-description">
+                Meet the experienced faculty members guiding innovation,
+                academic excellence and research in Artificial Intelligence
+                and Data Science.
+            </p>
+
+            <div class="hero-line"></div>
+
+        </section>
+
+
+        <!-- FACULTY SECTION -->
+
+        <section class="faculty-section" id="faculty">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">OUR PEOPLE</p>
+                    <h2>Meet the <span>Faculty</span></h2>
+                </div>
+            </div>
+
+            <!-- Cards generated through JavaScript -->
+
+            <div class="faculty-grid" id="facultyGrid"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer id="contact">
+        <h3>SHAIDS <span>/ AI & DS</span></h3>
+        <p>Department of Artificial Intelligence & Data Science</p>
+        <a href="#home">Back to top ↑</a>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

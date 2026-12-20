@@ -1,0 +1,757 @@
+
+:root {
+    --cosmic: #110023;
+    --midnight: #1B022C;
+    --nebula: #0E0237;
+    --royal: #400691;
+    --lavender: #A98AF4;
+    --cyan: #63DDF5;
+    --white: #FFFFFF;
+    --muted: #B8B1C7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(
+            circle at top center,
+            rgba(64, 6, 145, 0.22),
+            transparent 500px
+        ),
+        var(--cosmic);
+
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+.header {
+    width: 92%;
+    max-width: 1350px;
+    min-height: 85px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid rgba(169, 138, 244, 0.15);
+}
+
+.back-btn {
+    text-decoration: none;
+    color: var(--cyan);
+
+    padding: 10px 17px;
+    border: 1px solid rgba(99, 221, 245, 0.3);
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: white;
+}
+
+.brand-logo {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 10px;
+    background: var(--royal);
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+}
+
+.brand h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+}
+
+.brand small {
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.navigation {
+    display: flex;
+    gap: 28px;
+}
+
+.navigation a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.navigation a:hover {
+    color: var(--lavender);
+}
+
+.menu-btn {
+    display: none;
+}
+
+/* HERO SECTION */
+
+.hero {
+    text-align: center;
+    max-width: 850px;
+    width: 90%;
+
+    margin: auto;
+    padding: 75px 0 55px;
+}
+
+.eyebrow {
+    color: var(--lavender);
+
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(35px, 5vw, 62px);
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: var(--lavender);
+}
+
+.hero-description {
+    max-width: 620px;
+    margin: 20px auto;
+
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.hero-line {
+    width: 90px;
+    height: 2px;
+
+    background: var(--lavender);
+    margin: 35px auto 0;
+
+    box-shadow: 0 0 15px var(--royal);
+}
+
+/* FACULTY SECTION */
+
+.faculty-section {
+    width: 92%;
+    max-width: 1350px;
+
+    margin: auto;
+    padding: 25px 0 100px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+
+    margin-bottom: 30px;
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid rgba(169, 138, 244, 0.15);
+}
+
+.section-label {
+    color: var(--lavender);
+
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    margin-bottom: 7px;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+}
+
+.section-heading h2 span {
+    color: var(--lavender);
+}
+
+#facultyCount {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* FACULTY GRID */
+
+.faculty-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+/* FACULTY CARD */
+
+.faculty-card {
+    min-height: 275px;
+    padding: 26px 18px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        var(--midnight),
+        #16082f
+    );
+
+    border: 1px solid rgba(169, 138, 244, 0.2);
+    border-radius: 18px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+
+    transition: all 0.3s ease;
+
+    animation: appear 0.6s ease both;
+}
+
+.faculty-card:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.3),
+        0 0 18px rgba(64, 6, 145, 0.3);
+}
+
+/* FACULTY IMAGE */
+
+.faculty-image {
+    width: 112px;
+    height: 112px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+    object-position: center 25%;
+
+    border: 2px solid var(--cyan);
+
+    box-shadow:
+        0 0 12px rgba(99, 221, 245, 0.3);
+
+    background: #25103c;
+}
+
+/* FACULTY DETAILS */
+
+.faculty-name {
+    font-family: 'Space Grotesk', sans-serif;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    color: white;
+
+    margin-top: 17px;
+    margin-bottom: 6px;
+
+    overflow-wrap: anywhere;
+}
+
+.faculty-designation {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.faculty-extra {
+    color: var(--lavender);
+    font-size: 11px;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+/* FOOTER */
+
+footer {
+    width: 92%;
+    max-width: 1350px;
+
+    margin: auto;
+    padding: 30px 0;
+
+    border-top: 1px solid rgba(169, 138, 244, 0.15);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer h3 {
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+footer h3 span {
+    color: var(--lavender);
+    font-weight: 400;
+}
+
+footer a {
+    color: var(--lavender);
+    text-decoration: none;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* LAPTOP */
+
+@media (max-width: 1279px) {
+    .faculty-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 1023px) {
+    .faculty-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+    .header {
+        width: 92%;
+        min-height: 70px;
+    }
+
+    .brand-logo {
+        width: 31px;
+        height: 31px;
+        font-size: 17px;
+    }
+
+    .brand h3 {
+        font-size: 13px;
+    }
+
+    .brand small {
+        font-size: 6px;
+    }
+
+    .menu-btn {
+        display: block;
+
+        color: white;
+        background: transparent;
+
+        border: 1px solid rgba(169, 138, 244, 0.3);
+        border-radius: 8px;
+
+        padding: 8px 11px;
+        font-size: 20px;
+
+        cursor: pointer;
+    }
+
+    .navigation {
+        display: none;
+
+        position: absolute;
+        top: 65px;
+        right: 4%;
+
+        flex-direction: column;
+        gap: 18px;
+
+        padding: 20px;
+        background: var(--midnight);
+
+        border: 1px solid var(--lavender);
+        border-radius: 12px;
+
+        z-index: 10;
+    }
+
+    .navigation.active {
+        display: flex;
+    }
+
+    .hero {
+        padding: 55px 0 40px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .faculty-section {
+        width: 90%;
+        padding-bottom: 65px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .faculty-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .faculty-card {
+        min-height: 0;
+        padding: 28px 22px;
+
+        border-radius: 21px;
+    }
+
+    .faculty-image {
+        width: 140px;
+        height: 140px;
+    }
+
+    .faculty-name {
+        font-size: 17px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+    .faculty-image {
+        width: 130px;
+        height: 130px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ==========================================
+   SHAIDS PREMIUM LIVE WEBSITE ANIMATIONS
+========================================== */
+
+/* Animated ambient background */
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.16;
+    pointer-events: none;
+    z-index: -1;
+    animation: ambientMove 12s ease-in-out infinite alternate;
+}
+
+body::before {
+    background: #400691;
+    top: 10%;
+    left: -180px;
+}
+
+body::after {
+    background: #63DDF5;
+    right: -190px;
+    bottom: 5%;
+    animation-delay: -6s;
+}
+
+@keyframes ambientMove {
+    0% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(80px, 50px);
+    }
+    100% {
+        transform: translate(30px, -60px);
+    }
+}
+
+/* Hero entrance animation */
+
+.hero .eyebrow {
+    animation: fadeDown 0.8s ease both;
+}
+
+.hero h1 {
+    animation: fadeUp 1s ease both;
+}
+
+.hero-description {
+    animation: fadeUp 1.2s ease both;
+}
+
+.hero-line {
+    animation: lineExpand 1.4s ease both;
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lineExpand {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+    to {
+        width: 90px;
+        opacity: 1;
+    }
+}
+
+/* Faculty card entrance */
+
+.faculty-card {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.faculty-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Interactive faculty cards */
+
+.faculty-card:hover {
+    transform: translateY(-9px);
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(99, 221, 245, 0.12),
+        0 0 35px rgba(64, 6, 145, 0.25);
+}
+
+/* Portrait lighting */
+
+.faculty-image {
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+.faculty-card:hover .faculty-image {
+    transform: scale(1.06);
+    border-color: var(--lavender);
+
+    box-shadow:
+        0 0 12px rgba(99, 221, 245, 0.5),
+        0 0 25px rgba(169, 138, 244, 0.3);
+}
+
+/* Faculty name interaction */
+
+.faculty-name {
+    transition: color 0.3s ease;
+}
+
+.faculty-card:hover .faculty-name {
+    color: var(--lavender);
+}
+
+/* Navigation animation */
+
+.navigation a {
+    position: relative;
+    padding-bottom: 6px;
+}
+
+.navigation a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--lavender);
+    transition: width 0.3s ease;
+}
+
+.navigation a:hover::after {
+    width: 100%;
+}
+
+/* Brand logo animation */
+
+.brand-logo {
+    transition: 0.4s ease;
+    box-shadow: 0 0 0 rgba(169, 138, 244, 0);
+}
+
+.brand:hover .brand-logo {
+    transform: rotate(-8deg) scale(1.08);
+    box-shadow: 0 0 20px rgba(169, 138, 244, 0.35);
+}
+
+/* Section heading */
+
+.section-heading {
+    animation: fadeUp 0.8s ease both;
+}
+
+/* Footer interaction */
+
+footer a {
+    transition: 0.3s ease;
+}
+
+footer a:hover {
+    color: var(--cyan);
+    transform: translateY(-3px);
+}
+
+/* Mobile touch-friendly effects */
+
+@media (max-width: 767px) {
+
+    .faculty-card:hover {
+        transform: none;
+    }
+
+    .faculty-card:active {
+        border-color: var(--cyan);
+    }
+
+    .faculty-card:hover .faculty-image {
+        transform: none;
+    }
+
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body::before,
+    body::after {
+        animation: none;
+    }
+
+    .faculty-card {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+
+    .hero h1,
+    .hero-description,
+    .hero .eyebrow,
+    .hero-line,
+    .section-heading {
+        animation: none;
+    }
+
+}
